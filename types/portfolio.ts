@@ -79,7 +79,6 @@ export interface SocialLink {
 export interface FooterContent {
   bannerImage: SanityImage | null
   cv?: string
-  socials: SocialLink[]
   subtitle: string
   title: string
 }
