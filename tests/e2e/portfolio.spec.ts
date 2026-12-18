@@ -281,3 +281,19 @@ test('serves the projects route and public operational endpoints', async ({ page
     expect(invalidContact.status()).toBe(400)
   }
 })
+
+for (const route of ['/', '/projects']) {
+  test(`links the footer and structured data to the current GitHub profile on ${route}`, async ({ page }) => {
+    if (route !== '/') await page.goto(route)
+    const profile = 'https://github.com/wescodess'
+    await expect(page.getByRole('link', { name: /GitHub profile/i })).toHaveAttribute('href', profile)
+
+    const profiles = await page.locator('script[type="application/ld+json"]').evaluateAll(scripts =>
+      scripts.flatMap((script) => {
+        const data = JSON.parse(script.textContent || '{}') as { '@graph'?: { sameAs?: string[] }[] }
+        return data['@graph']?.flatMap(node => node.sameAs ?? []) ?? []
+      }),
+    )
+    expect(profiles.filter(url => url.startsWith('https://github.com/'))).toEqual([profile])
+  })
+}

@@ -1,4 +1,5 @@
 import type { PortfolioContent, ProjectItem, SocialLink } from '~/types/portfolio'
+import { githubProfileUrl } from '~/shared/profile'
 
 export const portfolioQuery = groq`{
   "banner": *[_type == "banner"][0]{
@@ -34,19 +35,7 @@ export const portfolioQuery = groq`{
     title,
     subtitle,
     "bannerImage": banner_image,
-    "cv": cv.asset->url,
-    socials[]{
-      _key,
-      icon,
-      link,
-      "label": coalesce(label, select(
-        link match "*linkedin*" => "LinkedIn",
-        link match "*github*" => "GitHub",
-        link match "*instagram*" => "Instagram",
-        link match "*twitter*" => "X / Twitter",
-        "Social profile"
-      ))
-    }
+    "cv": cv.asset->url
   }
 }`
 
@@ -89,7 +78,14 @@ export function useProjectsContent() {
 
 export function useSocialLinks() {
   const sanity = useSanity()
-  return useAsyncData<SocialLink[]>('social-links', () => sanity.fetch(socialsQuery), {
+  return useAsyncData<SocialLink[]>('social-links', async () => {
+    const links = await sanity.fetch<SocialLink[] | null>(socialsQuery)
+    return (links ?? []).map(item =>
+      item.link === 'https://github.com/kaypappi' || item.link === 'https://github.com/kaypappi/'
+        ? { ...item, link: githubProfileUrl }
+        : item,
+    )
+  }, {
     default: () => [],
     deep: false,
   })
