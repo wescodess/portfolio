@@ -4,7 +4,7 @@ Thanks for improving the portfolio. Keep changes focused, explain the user-facin
 
 ## Development
 
-Use Node.js 22 through 24 and npm 10.
+Use Node.js 24 and npm 11.
 
 ```bash
 npm ci

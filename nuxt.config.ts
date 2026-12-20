@@ -1,3 +1,5 @@
+import { githubProfileUrl } from './shared/profile'
+
 const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'https://wesleyukadike.dev'
 const visualEditingEnabled = process.env.NUXT_SANITY_VISUAL_EDITING === 'true'
 const codeFilePattern = /\.(?:astro|[cm]?[jt]sx?|vue)$/
@@ -98,7 +100,7 @@ export default defineNuxtConfig({
       name: 'Wesley Ukadike',
       url: siteUrl,
       sameAs: [
-        'https://github.com/kaypappi',
+        githubProfileUrl,
         'https://www.linkedin.com/in/wesley-ukadike-3a9440180/',
       ],
     },

@@ -1,8 +1,14 @@
-# Wesley Ukadike Portfolio
+# Wesley Ukadike’s portfolio
 
-A production-oriented Nuxt 3 portfolio backed by Sanity. The application is server-rendered and prerenders its public routes, optimizes local and Sanity images, exposes a server-protected contact flow, and includes automated quality, security, accessibility, and browser gates.
+[Visit the site](https://www.wesleyukadike.dev/) · [Explore commercial projects](https://www.wesleyukadike.dev/projects)
 
-[View the live portfolio](https://personal-kaypappi.vercel.app)
+I built this portfolio with Vue 3, Nuxt 3 and Sanity. Nuxt prerenders the public pages, while the contact form sends enquiries through a server route.
+
+## Three things to try
+
+1. Enable reduced motion and reload the homepage. The animated introduction disappears and the content stays visible. [See the Playwright check](tests/e2e/portfolio.spec.ts#L102-L110).
+2. Open the navigation at a mobile width and press Escape. Focus returns to the menu button. [See the keyboard test](tests/e2e/portfolio.spec.ts#L172-L183).
+3. Follow the [typed Sanity queries](composables/usePortfolioContent.ts) into the [projects page](pages/projects.vue), then see the [build size limits](scripts/check-budgets.mjs) that CI enforces.
 
 ## Requirements
 
